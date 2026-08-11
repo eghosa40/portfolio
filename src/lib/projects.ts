@@ -45,6 +45,10 @@ export const PROJECTS: Project[] = [
       "Deployed to AWS EC2 (t3.medium)",
     ],
     githubUrl: "https://github.com/eghosa40/maja",
+    cover: {
+      src: "/screenshots/maja/dashboard.png",
+      alt: "MAJA dashboard mid-run — jobs at Discovered, Evaluated, and Reviewed stages with live pipeline status cards",
+    },
     screenshots: [],
   },
   {
