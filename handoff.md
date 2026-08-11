@@ -44,17 +44,17 @@ User pointed out the "E-Commerce Platform" entry should describe `https://github
 
 ## Current state
 - Dev server runnable via `npm run dev`, build verified clean via `npm run build` and `npx tsc --noEmit`.
-- All four projects render correctly; two of four (`maja`, `phishing-detection`) still show initials placeholders since no real screenshots exist yet. `alpine-vision` and `ecommerce-platform` both have real `cover` images (see session 4).
+- Three of four projects now render with real screenshots (`alpine-vision`, `ecommerce-platform`, `maja` — see session 6); only `phishing-detection` still shows the initials placeholder.
 - `phishing-detection` has no `paperUrl` set — no dead link, but no way to read the dissertation yet either.
 
 ## Outstanding / next steps
 1. **Screenshots needed**, per the agreed rules (fixed 1440×900 viewport, no browser chrome, realistic data, crop to 4:3, one canonical card shot + up to 3 detail extras):
    - ~~**Alpine Vision**~~ — done, see session 2 below.
-   - **MAJA** — Flask dashboard mid-run (agents visible, not an empty/login state). Deployed to AWS EC2 — could screenshot live or run locally.
+   - ~~**MAJA**~~ — done, see session 6 below.
    - ~~**E-Commerce REST API**~~ — done, see session 4 below.
    - **Phishing Detection** — export real charts (confusion matrix, accuracy comparison) from the training notebook via `savefig(dpi=200)`, not notebook UI screenshots.
 2. **Dissertation `paperUrl`** — get the PDF or an institutional repo link from the user, then wire it into the "Read the dissertation" link that's already built and waiting (`src/app/projects/[slug]/page.tsx`).
-3. Once real cover images exist, set `Project.cover` per entry. Done for `alpine-vision` and `ecommerce-platform`; still unset for `maja`, `phishing-detection`.
+3. Once real cover images exist, set `Project.cover` per entry. Done for `alpine-vision`, `ecommerce-platform`, and `maja`; still unset for `phishing-detection`.
 
 ## Session 2 — Alpine Vision screenshots + Vercel deploy fix
 
@@ -137,6 +137,7 @@ Found while getting the API running for the user, fixed on request:
 - `public/screenshots/ecommerce-platform/erd.png` (new asset)
 - `public/screenshots/ecommerce-platform/newman-summary.png`, `login-jwt-response.png`, `unit-tests-passing.png` (new assets, session 4)
 - `public/reports/ecommerce-api-run.html` (new asset, session 4)
+- `public/screenshots/maja/dashboard.png`, `pipeline-overview.png`, `checkpoint-approval.png` (new assets, session 6)
 
 ## Screenshot conventions — diagrams vs. UI
 
@@ -178,3 +179,40 @@ The "fixed viewport / no chrome / realistic data / crop to 4:3 / one canonical c
 - Created the public standalone Portfolio repository: `https://github.com/eghosa40/portfolio`.
 - Portfolio `main` includes commit `2082744 Add live API portfolio link`; the matching `agent/publish-live-api-demo` branch is also pushed.
 - The API branch is pushed as `agent/publish-live-api-demo`, commit `d3d6047 Prepare live Swagger API demo`, with draft PR: `https://github.com/eghosa40/spring-boot-rest-api/pull/1`.
+
+## Session 6 — MAJA dashboard screenshots (local run, no live submissions)
+
+Closes the last outstanding item from session 1's list: MAJA had no real screenshots and fell back to the "M" initials placeholder.
+
+### Why local, not the AWS deployment
+MAJA's EC2 instance (t3.medium) was down, so the Flask dashboard was run locally instead, entirely inside MAJA's own isolated git worktree (`.worktrees/agent` on the `kimi` branch — per that repo's own `AGENTS.md`, all agent work happens there, never in its main checkout). That worktree already has its own gitignored SQLite DB/outputs/runs/logs, so nothing here touched the user's real MAJA data on disk.
+
+### Getting real "mid-run" data without a live submission
+MAJA has no `--dry-run` flag for its full pipeline, and the only way to reach a genuinely "agents working" dashboard state is to run real stages. To stay well inside MAJA's own safety rules (never call `apply_bot`/`AssistedAdapter`/submit a live application without being explicitly asked to in the moment), the run was split:
+- Existing worktree DB/facts.db/outputs/runs/logs (stale, from mid-July) were backed up to a scratch dir first, then the tracker DB was reset via `init_db()` and stale run artifacts cleared.
+- Seeded 6 realistic jobs directly into SQLite (free — plain inserts, real-looking companies/titles/URLs) spanning Discovered/Evaluated/Reviewed stages.
+- Ran the real `cv_tailor_bot → cover_letter_bot → review_bot` chain (`scripts/prepare_single_job.py`) on 2 of those jobs only, to bound cost (~$0.10–0.40 total, well under a full ~$1–1.50 pipeline run). One review genuinely caught a hallucinated claim in a generated CV (`no_hallucinated_experience: 0.00 FAIL`) — real agent behavior, not staged.
+- Flushed the full mixed-stage state into the tracker via a direct `tracker_bot.run(state)` call — the same function the real pipeline uses to persist status, but invoked without ever constructing an `application` result, so status resolution naturally stops at `reviewed`/`evaluated`/`discovered`. `apply_bot` and the browser-automation adapter were never imported or called anywhere in this session.
+- Result: a dashboard showing 6 real jobs at 3 different genuine pipeline stages, no live application ever touched a real job board.
+
+### Screenshots
+- Captured via Playwright (`sync_playwright`, using MAJA's own Chromium install) at a fixed 1440×900 viewport — not the Chrome extension, since MAJA runs locally on `127.0.0.1` and doesn't need browser-session automation.
+- Existing site covers (`alpine-vision/cover.jpg`, `ecommerce-platform/newman-summary.png`) were measured with `sips` first to confirm the site's "crop to 4:3" convention is applied literally (exact 4:3 output, e.g. 1040×780), so all three new images were cropped to exactly 1200×900.
+- A naive centered crop clipped the right-hand status badges (the whole point of the shot) and the left-hand logo, so crops were done with Pillow at custom, content-aware offsets instead of `sips -c`'s centered crop.
+- Three real captures, all genuinely non-empty (checked and rejected two candidate pages — Review Queue and Runs — because they render empty states, which the site's own conventions explicitly rule out for cover/gallery use):
+  - **Cover** (`dashboard.png`) — the Applications table: 6 jobs, `Discovered`/`Evaluated`/`Reviewed` badges all visible.
+  - **Gallery** (`pipeline-overview.png`) — the dashboard home: greeting, live pilot-status cards, recent-activity feed.
+  - **Gallery** (`checkpoint-approval.png`) — an application detail page mid-checkpoint: "Approve These Exact Documents" bound to CV/cover-letter SHA-256 digests, directly evidencing the site's existing "human-in-the-loop checkpoints" and "audit logging" highlight bullets rather than just asserting them.
+
+### Portfolio wiring, verification, and deployment
+- Set `maja`'s `Project.cover` and two-entry `screenshots` array in `src/lib/projects.ts`.
+- Verified locally against the repo's own already-running `next dev` (reused the existing `:3000` process rather than starting a duplicate, same pattern as session 4) — home card renders without stretching, detail-page gallery section now appears (it only renders when `screenshots.length > 0`).
+- `npx tsc --noEmit` and `npm run build` both clean; all four project detail pages still prerender as static HTML.
+- Committed in two steps (`b54ecf2` cover, `da9a3fe` gallery), pushed to `origin/main`.
+- Deployed with the same proven method as session 2: `vercel build --prod` (local build) → `vercel deploy --prebuilt --prod --yes`. Confirmed live via `curl` — home page and `/projects/maja` both serve the new images with `200` responses at `https://portfolio-site-phi-indol.vercel.app/`.
+- Cleaned up after itself: killed the local Flask dashboard process started for the screenshots; left the user's pre-existing `next dev` process on `:3000` untouched.
+
+### Current state after session 6
+- All work committed and pushed to `origin/main`, and live in Vercel production.
+- MAJA's worktree backups (pre-reset DB/facts.db/outputs/runs/logs) sit in this session's scratch directory, which is ephemeral — the user has a longer-lived `~/Library/Mobile Documents/com~apple~CloudDocs/maja-backups` folder if they want that copy kept past this session.
+- Only remaining screenshot gap sitewide: `phishing-detection` (see Outstanding / next steps above).
