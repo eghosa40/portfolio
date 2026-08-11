@@ -150,3 +150,31 @@ The "fixed viewport / no chrome / realistic data / crop to 4:3 / one canonical c
 ## Notes on working style this session
 - Every factual/data claim about a project was verified against a primary source (cloned repo source code, GitHub language stats, `profile.md`) before being written to the site — the previous entries had accumulated fabricated claims (React frontend, wrong endpoint counts, "dynamic pricing") that got corrected this session. Worth doing the same check before adding MAJA/Alpine Vision copy if it hasn't been verified against their repos yet.
 - Absent-over-dead-link philosophy applied consistently: `paperUrl`, `cover`, and the nav's dropped "CV" link all follow "no link is better than a broken one."
+
+## Session 5 — Public Swagger demo, Railway deployment, and Portfolio GitHub repository
+
+### E-Commerce REST API
+- Added local Swagger/OpenAPI support with `springdoc-openapi-starter-webmvc-ui:2.6.0` to the Spring Boot 3.3.5 / Java 17 API.
+- Added a safe idempotent `demo`/`portfolio` seed: one normal USER account (`demo@eghosa.dev` / `Demo123!`), four categories, and ten products. No ADMIN account or production secret is published.
+- Improved Swagger's recruiter flow: pre-filled demo login credentials, JWT Bearer `Authorize` support, public read-only `GET /products`, a no-body authenticated `POST /cart`, DTO-based cart item creation, and workflow descriptions/examples.
+- Deployed the API and Railway MySQL database through Railway. The app uses Railway environment variables for the database and JWT signing key; no secrets are committed.
+- Verified live: Swagger/OpenAPI, public products, login/JWT, cart creation, adding product ID `1`, cart total `129.99`, USER `403` on `GET /user`, and idempotent seed counts after restart (10 products / 4 categories).
+- Fixed a normal missing product lookup from a sanitized `500` to a structured `404 PRODUCT_NOT_FOUND`, then redeployed and retested it.
+
+### Live links
+- Public API base: `https://ecommerce-api-production-c8a5.up.railway.app`
+- Swagger: `https://ecommerce-api-production-c8a5.up.railway.app/swagger-ui/index.html`
+- OpenAPI JSON: `https://ecommerce-api-production-c8a5.up.railway.app/v3/api-docs`
+- Portfolio production: `https://portfolio-site-phi-indol.vercel.app/`
+- E-Commerce detail page: `https://portfolio-site-phi-indol.vercel.app/projects/ecommerce-platform`
+
+### Portfolio wiring and deployment
+- Added `apiDemoUrl` to `Project` and the E-Commerce detail-page `Try live API` link, positioned as `GitHub → Try live API → Test report`.
+- The Swagger link opens in a new tab with `rel="noopener noreferrer"`; a concise hint explains that the demo credentials are pre-filled in Swagger.
+- The homepage card was intentionally left as a single link to the project detail page, avoiding a redundant CTA.
+- Targeted lint passed and the webpack production build passed. The default lint remains noisy because it includes generated `.vercel/output` files; the local Turbopack build is blocked by the sandbox's port-binding restriction. Vercel's remote production build completed successfully.
+
+### Source control
+- Created the public standalone Portfolio repository: `https://github.com/eghosa40/portfolio`.
+- Portfolio `main` includes commit `2082744 Add live API portfolio link`; the matching `agent/publish-live-api-demo` branch is also pushed.
+- The API branch is pushed as `agent/publish-live-api-demo`, commit `d3d6047 Prepare live Swagger API demo`, with draft PR: `https://github.com/eghosa40/spring-boot-rest-api/pull/1`.
