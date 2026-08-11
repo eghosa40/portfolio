@@ -81,9 +81,28 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
 
         <section className="flex gap-4 text-sm font-medium text-accent">
           {project.githubUrl ? <a href={project.githubUrl}>GitHub</a> : null}
+          {project.apiDemoUrl ? (
+            <a
+              href={project.apiDemoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Try live API
+            </a>
+          ) : null}
           {project.liveUrl ? <a href={project.liveUrl}>Live demo</a> : null}
           {project.paperUrl ? <a href={project.paperUrl}>Read the dissertation</a> : null}
+          {project.reportUrl ? (
+            <a href={project.reportUrl} target="_blank" rel="noopener noreferrer">
+              Test report
+            </a>
+          ) : null}
         </section>
+        {project.apiDemoUrl ? (
+          <p className="text-sm text-muted">
+            Explore the deployed API in Swagger using the pre-filled demo credentials.
+          </p>
+        ) : null}
         {project.category === "project" && !project.githubUrl && !project.liveUrl ? (
           <p className="text-sm text-muted">Source not publicly available.</p>
         ) : null}

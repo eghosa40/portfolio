@@ -9,7 +9,9 @@ export interface Project {
   highlights: string[];
   githubUrl?: string;
   liveUrl?: string;
+  apiDemoUrl?: string;
   paperUrl?: string;
+  reportUrl?: string;
   cover?: { src: string; alt: string };
   screenshots: { src: string; alt: string }[];
 }
@@ -74,6 +76,13 @@ export const PROJECTS: Project[] = [
       "Docker image and Kubernetes deployment manifests included",
     ],
     githubUrl: "https://github.com/eghosa40/spring-boot-rest-api",
+    apiDemoUrl:
+      "https://ecommerce-api-production-c8a5.up.railway.app/swagger-ui/index.html",
+    reportUrl: "/reports/ecommerce-api-run.html",
+    cover: {
+      src: "/screenshots/ecommerce-platform/newman-summary.png",
+      alt: "Newman test run dashboard — 7/7 requests and 14/14 assertions passing for the Register → Login → Category → Product → Cart → Cart Total flow",
+    },
     screenshots: [
       {
         src: "/screenshots/ecommerce-platform/erd.png",
@@ -82,6 +91,14 @@ export const PROJECTS: Project[] = [
       {
         src: "/screenshots/ecommerce-platform/architecture.svg",
         alt: "System architecture diagram for the E-Commerce REST API",
+      },
+      {
+        src: "/screenshots/ecommerce-platform/login-jwt-response.png",
+        alt: "Login response detail showing the issued JWT in the Authorization header and response body",
+      },
+      {
+        src: "/screenshots/ecommerce-platform/unit-tests-passing.png",
+        alt: "Terminal output of ./mvnw test — 3 JUnit5/Mockito tests passing, BUILD SUCCESS",
       },
     ],
   },
