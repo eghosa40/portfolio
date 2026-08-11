@@ -49,7 +49,16 @@ export const PROJECTS: Project[] = [
       src: "/screenshots/maja/dashboard.png",
       alt: "MAJA dashboard mid-run — jobs at Discovered, Evaluated, and Reviewed stages with live pipeline status cards",
     },
-    screenshots: [],
+    screenshots: [
+      {
+        src: "/screenshots/maja/pipeline-overview.png",
+        alt: "MAJA dashboard home — pilot status cards and a recent-activity feed of jobs moving through the pipeline",
+      },
+      {
+        src: "/screenshots/maja/checkpoint-approval.png",
+        alt: "Human-in-the-loop checkpoint — approving the exact CV and cover letter by SHA-256 digest before MAJA continues the application",
+      },
+    ],
   },
   {
     slug: "ecommerce-platform",
