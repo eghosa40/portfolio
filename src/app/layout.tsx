@@ -10,7 +10,7 @@ const geistSans = Geist({
 export const metadata: Metadata = {
   title: "Eghosa Edoghogho",
   description:
-    "BEng Software Engineering graduate building full-stack and AI/agentic systems.",
+    "BEng Software Engineering graduate building backend and full-stack systems.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

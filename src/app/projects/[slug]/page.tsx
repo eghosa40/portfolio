@@ -22,7 +22,7 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
       <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-6 pb-16">
         <Link
           href="/#work"
-          className="group inline-flex w-fit items-center gap-2 rounded-full bg-tag-bg px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="group inline-flex w-fit items-center gap-2 rounded-full bg-foreground px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
         >
           <span
             aria-hidden="true"

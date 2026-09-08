@@ -8,10 +8,10 @@ const PROFILE = {
   email: "eghosa.edoghogho@outlook.com",
   statusLines: [
     "Software Engineering graduate — Liverpool Hope University",
-    "Based in Manchester, UK · Open to full-stack & AI/agentic roles",
+    "Based in Manchester, UK · Open to backend & full-stack roles",
   ],
   positioning:
-    "BEng Software Engineering graduate building full-stack and AI/agentic systems — from a multi-agent job application platform to production-style Spring Boot APIs.",
+    "BEng Software Engineering graduate building backend and full-stack systems — from a multi-agent job application platform to production-style Spring Boot APIs.",
   bio: [
     "I'm Eghosa, a software engineer in Manchester. Give me a backend problem and I'm happy: I like designing the API, arguing with myself about the data model, and finding the edge case that would have broken it in production.",
     "The rest of the time I'm filming something, watching football, or getting outplayed at chess.",
@@ -36,7 +36,7 @@ export default function Home() {
             <p className="max-w-sm text-muted">{PROFILE.positioning}</p>
             <a
               href={`mailto:${PROFILE.email}`}
-              className="w-fit rounded-full bg-foreground px-5 py-2 text-sm font-medium text-white"
+              className="w-fit rounded-full bg-foreground px-5 py-2 text-sm font-medium text-white transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
             >
               Let&apos;s Chat
             </a>
