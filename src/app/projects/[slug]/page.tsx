@@ -20,8 +20,17 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
     <>
       <SiteHeader />
       <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-6 pb-16">
-        <Link href="/#work" className="text-sm text-accent">
-          &larr; Back to projects
+        <Link
+          href="/#work"
+          className="group inline-flex w-fit items-center gap-2 rounded-full bg-tag-bg px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          <span
+            aria-hidden="true"
+            className="transition-transform group-hover:-translate-x-0.5"
+          >
+            &larr;
+          </span>
+          Back to projects
         </Link>
 
         <header className="flex flex-col gap-2">
