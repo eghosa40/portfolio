@@ -5,14 +5,17 @@ import { SiteFooter } from "@/components/site-footer";
 
 const PROFILE = {
   name: "Eghosa",
-  email: "eghosa442@gmail.com",
+  email: "eghosa.edoghogho@outlook.com",
   statusLines: [
     "Software Engineering graduate — Liverpool Hope University",
     "Based in Manchester, UK · Open to full-stack & AI/agentic roles",
   ],
   positioning:
     "BEng Software Engineering graduate building full-stack and AI/agentic systems — from a multi-agent job application platform to production-style Spring Boot APIs.",
-  bio: "Recent Software Engineering graduate from Liverpool Hope University, based in Manchester. Fluent in Spanish, UK/EU work eligible. Interested in backend, full-stack, and applied AI/agentic engineering roles.",
+  bio: [
+    "I'm Eghosa, a software engineer in Manchester. Give me a backend problem and I'm happy: I like designing the API, arguing with myself about the data model, and finding the edge case that would have broken it in production.",
+    "The rest of the time I'm filming something, watching football, or getting outplayed at chess.",
+  ],
 };
 
 export default function Home() {
@@ -33,7 +36,7 @@ export default function Home() {
             <p className="max-w-sm text-muted">{PROFILE.positioning}</p>
             <a
               href={`mailto:${PROFILE.email}`}
-              className="w-fit rounded-full bg-accent px-5 py-2 text-sm font-medium text-white"
+              className="w-fit rounded-full bg-foreground px-5 py-2 text-sm font-medium text-white"
             >
               Let&apos;s Chat
             </a>
@@ -67,7 +70,11 @@ export default function Home() {
 
         <section id="about" className="flex flex-col gap-4">
           <h2 className="text-xl font-semibold">About</h2>
-          <p className="max-w-xl text-muted">{PROFILE.bio}</p>
+          <div className="flex max-w-xl flex-col gap-4 text-muted">
+            {PROFILE.bio.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
         </section>
       </div>
       <SiteFooter />

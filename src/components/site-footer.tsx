@@ -1,5 +1,5 @@
 const PROFILE = {
-  email: "eghosa442@gmail.com",
+  email: "eghosa.edoghogho@outlook.com",
   github: "https://github.com/eghosa40",
   linkedin: "https://linkedin.com/in/eghosa-edoghogho",
 };
